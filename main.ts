@@ -8,7 +8,7 @@
 //
 // Node 22 standard library only; no network access.
 
-import { cpSync, mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { chmodSync, cpSync, mkdirSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildDossier } from './vendor/makefun-game.ts';
@@ -50,5 +50,21 @@ const dossier = buildDossier(out, {
   game_path_max_bytes: 1000,
 });
 writeFileSync(join(out, 'dossier.json'), dossier);
+
+// The grading sandbox requires exact output permissions (directories 0755,
+// files 0644) regardless of the process umask, so normalize them explicitly
+// instead of inheriting whatever mode the copies were created with.
+function normalizeModes(dir: string): void {
+  chmodSync(dir, 0o755);
+  for (const name of readdirSync(dir)) {
+    const path = join(dir, name);
+    if (statSync(path).isDirectory()) {
+      normalizeModes(path);
+    } else {
+      chmodSync(path, 0o644);
+    }
+  }
+}
+normalizeModes(out);
 
 console.log(`wrote ${out}: game/, screenshots/ (${shots.join(', ')}), dossier.json (${dossier.length} bytes)`);

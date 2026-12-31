@@ -18,11 +18,16 @@ const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 
 // Start from an empty output so a rerun can never leave stale files behind.
 // Refuse a misconfigured output path that would wipe the entry itself.
+// Never remove the output directory itself: in the grading sandbox /output
+// is a mount point, and rmSync on it fails with EBUSY. Clear only its
+// contents, the way the starter kit just mkdirs into it.
 if (resolve(out) === resolve(here) || resolve(out) === resolve('/')) {
   throw new Error(`refusing to clear output directory ${out}`);
 }
-rmSync(out, { recursive: true, force: true });
 mkdirSync(out, { recursive: true });
+for (const name of readdirSync(out)) {
+  rmSync(join(out, name), { recursive: true, force: true });
+}
 
 // The game itself: index.html, styles.css and the src/ modules.
 cpSync(join(here, 'game'), join(out, 'game'), { recursive: true });
@@ -55,16 +60,18 @@ writeFileSync(join(out, 'dossier.json'), dossier);
 // files 0644) regardless of the process umask, so normalize them explicitly
 // instead of inheriting whatever mode the copies were created with.
 function normalizeModes(dir: string): void {
-  chmodSync(dir, 0o755);
   for (const name of readdirSync(dir)) {
     const path = join(dir, name);
     if (statSync(path).isDirectory()) {
+      chmodSync(path, 0o755);
       normalizeModes(path);
     } else {
       chmodSync(path, 0o644);
     }
   }
 }
+// Only the entries we created: the output directory itself is the grader's
+// mount point, whose mode it owns.
 normalizeModes(out);
 
 console.log(`wrote ${out}: game/, screenshots/ (${shots.join(', ')}), dossier.json (${dossier.length} bytes)`);

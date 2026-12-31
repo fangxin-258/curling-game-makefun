@@ -1,5 +1,9 @@
 # Northlight Curling Club
 
+[![make.fun bounty](https://make.fun/badge/best-curling-game-20261228-2125.svg)](https://make.fun/bounty/best-curling-game-20261228-2125)
+[![rank](https://make.fun/badge/best-curling-game-20261228-2125/fangxin-258/curling-game-makefun/rank.svg)](https://make.fun/bounty/best-curling-game-20261228-2125)
+[![reward](https://make.fun/badge/best-curling-game-20261228-2125/fangxin-258/curling-game-makefun/reward.svg)](https://make.fun/bounty/best-curling-game-20261228-2125)
+
 A complete top-down curling game for the desktop browser, built for the
 make.fun "Make the best curling game" bounty. Eight ends against the Aurora
 skip, an AI opponent that plans every reply by simulating candidate shots —

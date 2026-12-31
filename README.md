@@ -37,13 +37,11 @@ stones, and stones crossing a side or back line leave play.
 
 - `game/` — the static game (`index.html`, `styles.css`, `src/` modules:
   config, physics, AI, audio, renderer, demo scenes, match flow).
-- `screenshots/` — four real renders (`?shot=cover|aim|takeout|score`),
-  stored as base64 text (`*.jpg.b64`) because the repository was pushed
-  through a text-only channel.
-- `main.ts` — hand-in program: copies `game/` to `/output` (or
-  `MAKEFUN_OUTPUT_DIR`), materialises the screenshots back into JPEGs
-  byte for byte, and writes `dossier.json` with the vendored
-  `vendor/makefun-game.ts`.
+- `screenshots/` — four real JPEG renders (`?shot=cover|aim|takeout|score`),
+  cover first.
+- `main.ts` — hand-in program: copies `game/` and `screenshots/` to
+  `/output` (or `MAKEFUN_OUTPUT_DIR`) and writes `dossier.json` with the
+  vendored `vendor/makefun-game.ts`.
 - `serve.ts` — tiny local static server for development.
 
 MIT licensed; see `LICENSE`.
